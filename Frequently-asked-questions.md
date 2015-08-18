@@ -9,6 +9,14 @@ To save time, please try to provide full information that will help reproducing 
 - version of gnuradio (it can be obtained with: gnuradio-companion --version)
 - error messages (in case of pybombs installation they can be obtained after switching it to verbose mode with -v option).
 
+## Which OS are supported by gr-gsm
 
+The [installation using pybombs](Installation) is tested with 
+* Ubuntu 14.04
+* Ubuntu 14.10
+* Ubuntu 15.04
 
+Mac OS X seems to be working now, however as we don't have the hardware, we are unable to test proper installation or function.
+
+Kali Linux has unresolved installation issues and is not supported currently. As alternative, you can try the [installation using Docker](Installation using Docker)
 
