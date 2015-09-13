@@ -52,6 +52,7 @@ We can only see the unencrypted messages until the Ciphering Mode Command, where
 airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m SDCCH8 -t 1 -e 1 -k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02
 ```
 We just added two options:
+
 `-e 1`: tells the decoder to use A5 cipher in version **1**, as it was stated in the Ciphering Mode Command
 
 `-k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02`: specifies the cipher key to use for decryption
