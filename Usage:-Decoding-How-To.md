@@ -20,6 +20,8 @@ airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((10000
 
 `-t 0` specifies the timeslot
 
+The output in Wireshark should look like on the following screenshot:
+
 
 
 
