@@ -39,6 +39,7 @@ airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((10000
 We just changed two options:
 
 `-m SDCCH8`: we tell the app to decode a SDCCH
+
 `-t 1`: we now want to decode timeslot 1, as the Immediate Assignment we previously found assigned the SDCCH on timeslot 1.
 
 The output in Wireshark should look like on the following screenshot:
@@ -52,6 +53,7 @@ airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((10000
 ```
 We just added two options:
 `-e 1`: tells the decoder to use A5 cipher in version **1**, as it was stated in the Ciphering Mode Command
+
 `-k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02`: specifies the cipher key to use for decryption
 
 Wireshark should now display all the traffic for us:
@@ -61,4 +63,28 @@ Wireshark should now display all the traffic for us:
 Note there is an Assignment message, which assigns the mobile a voice traffic channel on timeslot 5 using GSM-FR.
 
 
+Decoding Voice Traffic
+---------------
 
+We can now decode the voice traffic on the assigned TCH/F channel.
+
+Restart the Wireshark capture, and issue the following command:
+
+```
+airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m TCHF -t 5 -e 1 -k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02 -d FR -o /tmp/speech.au.gsm
+```
+The changed options are: 
+
+`-m TCHF`: we want to decode a TCH/F (traffic channel, Full-rate)
+
+`-t 5`: TCH/F is on timeslot 5, as we saw before
+
+`-d FR`: the voice codec of the channel, as seen in the Assignment command.
+
+`-o /tmp/speech.au.gsm`: the output file for the decoded voice traffic.
+
+In Wireshark we can see the messages associated with the traffic channel, for example the Connect Acknowledge:
+
+![Wireshark Connect Acknowledge](images/connect_ack.png)
+
+After the app is finished, you can open the resulting file `/tmp/speech.au.gsm` in a audio player that supports gsm codecs (for example VLC) and listen to the captured audio.
