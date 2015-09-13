@@ -32,7 +32,19 @@ We will add more information about capturing using this program later, for more 
 airprobe_rtlsdr_capture.py -h
 ```
 
+Airprobe decoding 
+-------------------------------------------
+This program provides capability to decode GSM messages from saved captures, for example recorded with `airprobe_rtlsdr_capture.py`:
+```
+airprobe_decode.py
+```
+The program supports both cfile and burst captures, and decoding of BCCH, SDCCH, TCH/F. Supported A5 ciphers for decryption are A5/1, A5/2 and A5/3. `airprobe_decode.py` is able to decode full-rate voice codecs GSM-FR, GSM-EFR, AMR 12.2, AMR 10.2, AMR 7.95, AMR 7.4, AMR 6.7, AMR 5.9, AMR 5.15, AMR 4.75.
 
+For more information about the available options you can start the program with the `-h` flag:
+```
+airprobe_decode.py -h
+```
+A more detailed how to on the usage of `airprobe_decode.py` can be found in the [Decoding How To](https://github.com/ptrkrysik/gr-gsm/wiki/Usage:-Decoding-How-To)
 
 
 Analyzing GSM messages in the Wireshark
