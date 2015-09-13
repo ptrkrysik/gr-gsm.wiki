@@ -16,13 +16,49 @@ airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((10000
 
 `-a 725` tells the app the ARFCN of the capture
 
-`-m BCCH` is the channel type we are using
+`-m BCCH` is the channel type we are using, BCCH in our case
 
 `-t 0` specifies the timeslot
 
-The output in Wireshark should look like on the following screenshot:
+After running, look for the Immediate Assignments in Wireshark. It should look like on the following screenshot:
 
 ![Wireshark Immediate Assignment](images/immediate.png)
+
+You can see that there is an Immediate Assignment to a SDCCH8 channel on timeslot 1.
+
+
+Decoding SDCCH
+---------------
+Now we will take decode the assigned SDCCH that we found in the previous section. 
+
+We restart our Wireshark capture, and start the decoder app with the following options:
+
+```
+airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m SDCCH8 -t 1
+```
+We just changed two options:
+
+`-m SDCCH8`: we tell the app to decode a SDCCH
+`-t 1`: we now want to decode timeslot 1, as the Immediate Assignment we previously found assigned the SDCCH on timeslot 1.
+
+The output in Wireshark should look like on the following screenshot:
+
+![Wireshark Ciphering Mode Command](images/cmc.png)
+
+We can only see the unencrypted messages until the Ciphering Mode Command, where the BTS tells the mobile the Cipher to use. As we know the ciphering key Kc, we can use the decoder app to decrypt and decode all messages for us:
+
+```
+airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m SDCCH8 -t 1 -e 1 -k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02
+```
+We just added two options:
+`-e 1`: tells the decoder to use A5 cipher in version **1**, as it was stated in the Ciphering Mode Command
+`-k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02`: specifies the cipher key to use for decryption
+
+Wireshark should now display all the traffic for us:
+
+![Wireshark Ciphering Mode Command](images/assignment.png)
+
+Note there is an Assignment message, which assigns the mobile a voice traffic channel on timeslot 5 using GSM-FR.
 
 
 
