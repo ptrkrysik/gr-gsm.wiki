@@ -21,19 +21,19 @@ If it doesn't happen, set *ppm* slider into different positions. The slider is r
 airprobe_rtlsdr.py -p <correction>
 ```
 
-Airprobe with file input
--------------
-This program processes files containing complex data - interleaved float IQ samples.
-Example of the usage:
+Capturing and saving with RTL-SDR
+-------------------------------------------
+This program provides capability to save captured data to file. It supports both raw data in cfile format and gr-gsm's burst format, which are pre-processed GSM-bursts instead of raw signal data:
 ```
-airprobe_file.py --samp-rate=1M --fc=940M -i input_file 
+airprobe_rtlsdr_capture.py
 ```
-where:
+We will add more information about capturing using this program later, for more information about the available options you can start the program with the `-h` flag:
 ```
---samp-rate - sampling frequency of the data stored in the file,
---fc - central frequency of the recorded data - it is needed for frequency offset correction,
--i - the file containing the complex data.
+airprobe_rtlsdr_capture.py -h
 ```
+
+
+
 
 Analyzing GSM messages in the Wireshark
 -------------------------------------------
