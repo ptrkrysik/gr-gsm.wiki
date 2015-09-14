@@ -34,4 +34,6 @@ sudo make install
 
 On OS X, to compile from source, you have to make sure you point cmake to the proper python version otherwise swig will crash later one at runtime e.g. (if using gnuradio from macports):
 
+```
 cmake -DCMAKE_INSTALL_PREFIX:PATH=/opt/local -DPYTHON_LIBRARY=/opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib -DPYTHON_INCLUDE_DIR=/opt/local/Library/Frameworks/Python.framework/Versions/2.7/include/python2.7/ ..
+```
