@@ -18,5 +18,5 @@ The [installation using pybombs](Installation) is tested with
 
 Mac OS X seems to be working now, however as we don't have the hardware, we are unable to test proper installation or function.
 
-Kali Linux has unresolved installation issues and is not supported currently. As alternative, you can try the [installation using Docker](Installation using Docker)
+Kali Linux has unresolved installation issues and is not supported currently.
 
