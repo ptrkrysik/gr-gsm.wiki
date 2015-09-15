@@ -10,7 +10,7 @@ Next start `airprobe_decode.py` with the following options:
 ```
 airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m BCCH -t 0
 ```
-`-c` is specifying the cfile formatted file vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile
+`-c` is specifying the cfile formatted file [vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile](https://github.com/ptrkrysik/test_data/blob/master/vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile)
 
 `-s` specifies the sample rate of the capture, which is dependent on the hardware. The file we are working on was captured with a sample rate of 100e6, but with a decimation of 174. That's why we perform the division `100000000/174`, and put in inside the `$((.....))` so that it is evaluated by your command line before passing it to the program. If you have no decimation, you don't have to do this. 
 
