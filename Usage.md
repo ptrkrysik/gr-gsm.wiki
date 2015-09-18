@@ -51,7 +51,7 @@ Analyzing GSM messages in the Wireshark
 -------------------------------------------
 The *Airprobe* (file, rtlsdr) application sends GSM messages in *GSMTAP* format that was created by *Harald Welte* to the UDP port number 4729. Wireshark interprets packets coming on this port as GSM data with *GSMTAP* header and it is able to dissect messages.
 
-On Debian like systems *Wireshark can be installed with:
+On Debian like systems *Wireshark* can be installed with:
 ```
 sudo apt-get install wireshark
 ```
@@ -63,3 +63,13 @@ sudo wireshark -k -f udp -Y gsmtap -i lo
 If you want to avoid the risks caused by running *Wireshark* with root privileges follow this short howto:
 
 https://ask.wireshark.org/questions/7976/wireshark-setup-linux-for-nonroot-user
+
+
+Decoding hopping channels
+---------------------
+Decoding hopping channels can be achieved by feeding one input stream per hopping channel into the GSM Receiver block and connecting the *CX* port to a CX Channel Hopper block. At the current stage of development however, it is computationally expensive to split a wideband capture into multiple streams in real time. Therefore, the *gsm_channelize.py* app should be used to perform this task as a preprocessing step.
+
+As an example, the following command will channelize my_wideband_capture.cfile, in this case a cfile captured at 925.2 MHz centered (ARFCN 975) and 20 Msps. As a result, 12 files will be generated for ARFCNs 975 - 1023 at 1 Msps each:
+```
+gsm_channelize.py -f my_wideband_capture.cfile -c 925.2e6 990 991 992 993 994 995 1019 1020 1021 1022 1023
+```
