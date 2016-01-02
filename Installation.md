@@ -16,13 +16,9 @@ Go into *pybombs* directory and configure it:
 cd pybombs
 ./pybombs config
 ```
+As an install prefix enter */usr/local/*. On distributions that have *GNU Radio* version 3.7.3 and above in standard repository, *GNU Radio* can be installed from packages without compilation. To avoid this quite lenghty process you can give empty string (space+enter) when asked about 'forcebuild' option. If you miss it you can later change the option by editing the 'forcebuild = ...' line in pybombs/config.dat.
+The rest of the options can be left as default.
 
-As a install prefix enter */usr/local/*. The rest of the options can be left as defaul.
-
-On distributions that have *GNU Radio* version 3.7.3 and above in standard repository, *GNU Radio* can be installed from packages without compilation. To avoid this quite lenghty process use:
-```sh
-./pybombs config forcebuild ' '
-```
 
 To check *GNU Radio* version use:
 ```sh
