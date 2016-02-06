@@ -1,7 +1,7 @@
 The *gr-gsm* is based on *GNU Radio* signal processing framework and takes advantage of its great features like stream tagging and message passing.
 Presence of *GNU Radio* is therefore a basic requirement for compilation and installation of *gr-gsm*. 
 
-The easiest way to install *gr-gsm* it to use *pybombs* installer (GNU Radio install management system). Installation with this tool was tested on Ubuntu 14.04, 14.10 and 15.04 (on 14.10 and 15.04) installation will be much faster as compilation of *GNU Radio* is not necessary).
+The easiest way to install *gr-gsm* it to use *pybombs* installer (GNU Radio install management system). Installation with this tool was tested on Ubuntu 14.04, 14.10 and 15.04 (on 14.10 and 15.04 installation will be much faster as compilation of *GNU Radio* is not necessary).
 For installation of pybombs you will need git. On Debian based distributions you can get it with:
 ```sh
 sudo apt-get install git
