@@ -41,6 +41,13 @@ make
 sudo make install
 ```
 
+At the end create the `~/.gnuradio/config.conf` config file so gnuradio-companion can find custom blocks of gr-gsm:
+
+```ini
+[grc]
+local_blocks_path=/usr/local/share/gnuradio/grc/blocks
+```
+
 On OS X, to compile from source, you have to make sure you point cmake to the proper python version otherwise swig will crash later one at runtime e.g. (if using gnuradio from macports):
 
 ```
