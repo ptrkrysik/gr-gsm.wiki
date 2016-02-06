@@ -11,8 +11,8 @@ Keep in mind that gr-gsm need GNU Radio 3.7.3 and above.
 
 Sometimes it is possible to install these programs/libraries from distibution's repository. 
 
-Distro   | Project | Packages
----------|---------|----------
+Distro   | Project  | Packages
+---------|----------|----------
 KALI 2.0 | [GNURadio](http://gnuradio.org/redmine/projects/gnuradio/wiki) | `apt-get install gnuradio gnuradio-dev`
 KALI 2.0 | [rtl-sdr](http://sdr.osmocom.org/trac/wiki/rtl-sdr) | `apt-get install rtl-sdr librtl-sdr-dev`
 KALI 2.0 | [GrOsmoSDR](http://sdr.osmocom.org/trac/wiki/GrOsmoSDR) |`apt-get install osmo-sdr libosmosdr-dev`
