@@ -36,6 +36,7 @@ To compile and install gr-gsm run:
 ```
 cd gr-gsm
 mkdir build
+cd build
 cmake ..
 make
 sudo make install
