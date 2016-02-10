@@ -11,30 +11,45 @@ Then download *pybombs* sources using git:
 git clone https://github.com/pybombs/pybombs.git
 ```
 
-Go into *pybombs* directory and configure it:
+Go into *pybombs* directory and install it:
 ```sh
 cd pybombs
-./pybombs config
+sudo python setup.py install
 ```
-As an install prefix enter */usr/local/*. On distributions that have *GNU Radio* version 3.7.3 and above in standard repository, *GNU Radio* can be installed from packages without compilation. To avoid this quite lenghty process you can give empty string (space+enter) when asked about 'forcebuild' option. If you miss it you can later change the option by editing the 'forcebuild = ...' line in pybombs/config.dat.
-The rest of the options can be left as default.
+Then configure installation prefix:
+```sh
+pybombs prefix init /usr/local -a default_prx
+pybombs config default_prefix default_prx
+```
+and download recipes:
+```sh
+pybombs recipes add gr-recipes git+https://github.com/gnuradio/gr-recipes.git
+pybombs recipes add gr-etcetera git+https://github.com/gnuradio/gr-etcetera.git
+```
+
+<!-- On distributions that have *GNU Radio* version 3.7.3 and above in standard repository, *GNU Radio* can be installed from packages without compilation. To avoid this quite lengthy process you can give empty string (space+enter) when asked about 'forcebuild' option. If you miss it you can later change the option by editing the 'forcebuild = ...' line in pybombs/config.dat.
+The rest of the options can be left as default. 
 
 
 To check *GNU Radio* version use:
 ```sh
 apt-cache policy gnuradio-dev
 ```
+-->
 
 **Then build and install *gr-gsm* with following command**:
 ```
-sudo ./pybombs install gr-gsm
+sudo pybombs install gr-gsm
 ```
 
 Pybombs will take care of downloading all of required libraries and for installation of *GNU Radio* and building *gr-gsm*.
 
-At the end create the `~/.gnuradio/config.conf` config file so gnuradio-companion can find custom blocks of gr-gsm:
+It is required to have approximately 3.5GB of free space in /usr/local/src directory as everything will be built in there. If there is no enough space you can configure pybombs to use other directory as installation prefix.
+
+<!-- At the end create the `~/.gnuradio/config.conf` config file so gnuradio-companion can find custom blocks of gr-gsm:
 
 ```ini
 [grc]
 local_blocks_path=/usr/local/share/gnuradio/grc/blocks
 ```
+-->
