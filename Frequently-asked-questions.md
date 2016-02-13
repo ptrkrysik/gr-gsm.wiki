@@ -13,8 +13,7 @@ To save time, please try to provide full information that will help reproducing 
 
 The [installation using pybombs](Installation) is tested with 
 * Ubuntu 14.04
-* Ubuntu 14.10
-* Ubuntu 15.04
+* Ubuntu 15.10
 
 Mac OS X seems to be working now, however as we don't have the hardware, we are unable to test proper installation or function.
 
