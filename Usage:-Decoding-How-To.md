@@ -1,4 +1,4 @@
-This How To aims to provide users an overview of how to decode captured files using gr-gsm's `airprobe_decode.py`. We will use the same capture file that is used in the widely known [Airprobe How-To](https://srlabs.de/airprobe-how-to/). The link to the capture file there is broken, therefore we will add that file to gr-gsm's _examples_ repository soon. 
+This How To aims to provide users an overview of how to decode captured files using gr-gsm's `grgsm_decode`. We will use the same capture file that is used in the widely known [Airprobe How-To](https://srlabs.de/airprobe-how-to/). The link to the capture file there is broken, therefore we will add that file to gr-gsm's _examples_ repository soon. 
 
 Decoding BCCH
 ---------------
@@ -6,9 +6,9 @@ First let's take a look on the Broadcast channel.
 
 We start wireshark at the beginning (see [here](https://github.com/ptrkrysik/gr-gsm/wiki/Usage#analyzing-gsm-messages-in-the-wireshark) for more info), so we can analyze the decoded messages.
 
-Next start `airprobe_decode.py` with the following options:
+Next start `grgsm_decode` with the following options:
 ```
-airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m BCCH -t 0
+grgsm_decode -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m BCCH -t 0
 ```
 `-c` is specifying the cfile formatted file [vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile](https://github.com/ptrkrysik/test_data/raw/master/vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile)
 
@@ -34,7 +34,7 @@ Now we will take decode the assigned SDCCH that we found in the previous section
 We restart our Wireshark capture, and start the decoder app with the following options:
 
 ```
-airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m SDCCH8 -t 1
+grgsm_decode -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m SDCCH8 -t 1
 ```
 We just changed two options:
 
@@ -49,7 +49,7 @@ The output in Wireshark should look like on the following screenshot:
 We can only see the unencrypted messages until the Ciphering Mode Command, where the BTS tells the mobile the Cipher to use. As we know the ciphering key Kc, we can use the decoder app to decrypt and decode all messages for us:
 
 ```
-airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m SDCCH8 -t 1 -e 1 -k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02
+grgsm_decode -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m SDCCH8 -t 1 -e 1 -k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02
 ```
 We just added two options:
 
@@ -72,7 +72,7 @@ We can now decode the voice traffic on the assigned TCH/F channel.
 Restart the Wireshark capture, and issue the following command:
 
 ```
-airprobe_decode.py -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m TCHF -t 5 -e 1 -k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02 -d FR -o /tmp/speech.au.gsm
+grgsm_decode -c vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile -s $((100000000/174)) -a 725 -m TCHF -t 5 -e 1 -k 0x1E,0xF0,0x0B,0xAB,0x3B,0xAC,0x70,0x02 -d FR -o /tmp/speech.au.gsm
 ```
 The changed options are: 
 
