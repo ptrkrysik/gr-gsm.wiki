@@ -13,7 +13,7 @@ sudo pip install PyBOMBS
 
 Then configure installation prefix:
 ```sh
-pybombs prefix init /usr/local -a default_prx
+sudo pybombs prefix init /usr/local -a default_prx
 pybombs config default_prefix default_prx
 ```
 and download recipes:
