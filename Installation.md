@@ -6,16 +6,11 @@ For installation of pybombs you will need git. On Debian based distributions you
 ```sh
 sudo apt-get install git python-pip
 ```
-Then download *pybombs* sources using git:
+Then install *pybombs* with following command:
 ```sh
-git clone https://github.com/pybombs/pybombs.git
+sudo pip install PyBOMBS
 ```
 
-Go into *pybombs* directory and install it:
-```sh
-cd pybombs
-sudo python setup.py install
-```
 Then configure installation prefix:
 ```sh
 pybombs prefix init /usr/local -a default_prx
