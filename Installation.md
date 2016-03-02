@@ -41,6 +41,10 @@ Pybombs will take care of downloading all of required libraries and for installa
 
 It is required to have approximately 3.5GB of free space in /usr/local/src directory as everything will be built in there. If there is no enough space you can configure pybombs to use other directory as installation prefix.
 
+At this moment many operating systems might not know where to look for new libgrgsm library. In order to update cache of links to new libraries run:
+sudo ldconfig
+
+
 <!-- At the end create the `~/.gnuradio/config.conf` config file so gnuradio-companion can find custom blocks of gr-gsm:
 
 ```ini
