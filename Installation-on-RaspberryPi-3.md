@@ -8,8 +8,8 @@ On RPi we will install Debian based Linux operating system [Raspbian Jessie](htt
 ## Update software on Raspberry Pi
 First we need to change default password with the command `passwd`.
 After that we need to install new updates:
-`sudo apt-get update
-sudo apt-get upgrade`
+```sudo apt-get update
+sudo apt-get upgrade```
 
 ## Expand space on a SD card and set-up the device
 Next step is to expand space on a SD card. We invoke the tool to do that with `sudo raspi-config`. In menu we select _Expand space_. We also need to set timezone, in which country we will use Wi-fi, keyboard settings (under _Internationalisation Options_). **Do not change language settings!** If system language is not English, some strange errors in Python start to appear.
@@ -32,8 +32,8 @@ Sometimes you will need more memory for compiling. You can "add" new memory with
 Change it to:
 `CONF_SWAPSIZE=1024`
 After that you need to stop and start the service that manages the swapfile on Rasbian:
-`sudo /etc/init.d/dphys-swapfile stop`
-`sudo /etc/init.d/dphys-swapfile start`
+```sudo /etc/init.d/dphys-swapfile stop
+sudo /etc/init.d/dphys-swapfile start```
 
 Now can then verify the amount of memory and swap space by issuing the following command:
 `free -m`
@@ -45,14 +45,14 @@ Since compiling can take a long time, it may also be a good idea to install scre
 
 ## Install Kalibrate
 First, we will install Kalibrate:
-`sudo apt-get install libtool autoconf automake libfftw3-dev librtlsdr0 librtlsdr-dev libusb-1.0-0 libusb-1.0-0-dev`
-`git clone https://github.com/asdil12/kalibrate-rtl.git`
-`cd kalibrate-rtl`
-`git checkout arm_memory`
-`./bootstrap`
-`./configure`
-`make`
-`sudo make install`
+```sudo apt-get install libtool autoconf automake libfftw3-dev librtlsdr0 librtlsdr-dev libusb-1.0-0 libusb-1.0-0-dev
+git clone https://github.com/asdil12/kalibrate-rtl.git
+cd kalibrate-rtl
+git checkout arm_memory
+./bootstrap
+./configure
+make
+sudo make install```
 
 ## Set access to USB devices
 Plug in the RTL-SDR device and check it's ID with `lsusb` command. You will see something like this:
