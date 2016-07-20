@@ -1,3 +1,6 @@
+Compilation and installation with use of Pybombs
+------------------------------------------------
+
 The *gr-gsm* is based on *GNU Radio* signal processing framework and takes advantage of its great features like stream tagging and message passing.
 Presence of *GNU Radio* is therefore a basic requirement for compilation and installation of *gr-gsm*. 
 
@@ -53,3 +56,12 @@ sudo ldconfig
 local_blocks_path=/usr/local/share/gnuradio/grc/blocks
 ```
 -->
+
+
+Installation from packages
+--------------------------
+Starting from Ubuntu 16.04 it is possible to install gr-gsm from PPA. It is still work in progress, but you can get already working version of gr-gsm this way:
+
+sudo add-apt-repository -y ppa:ptrkrysik/gr-gsm
+sudo apt update && sudo apt install gr-gsm
+
