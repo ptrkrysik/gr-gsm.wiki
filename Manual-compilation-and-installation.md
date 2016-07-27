@@ -42,6 +42,27 @@ make
 sudo make install
 ```
 
+OR, if you don't have and/or don't want to use root permissions then:
+
+```
+cd gr-gsm
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=/home/YOUR_HOME_DIR/gr-gsm ../
+make
+make install
+
+```
+
+and setup some environment VARs:
+
+```
+export            PATH=/home/YOUR_HOME_DIR/gr-gsm/bin:$PATH
+export      PYTHONPATH=/home/YOUR_HOME_DIR/gr-gsm/lib/python2.7/dist-packages:$PYTHONPATH
+export LD_LIBRARY_PATH=/home/YOUR_HOME_DIR/gr-gsm/lib:$LD_LIBRARY_PATH
+```
+(well, `python2.7` could change depending on your python installation...)
+
 At the end create the `~/.gnuradio/config.conf` config file so gnuradio-companion can find custom blocks of gr-gsm:
 
 ```ini
