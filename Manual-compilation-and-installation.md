@@ -42,7 +42,7 @@ make
 sudo make install
 ```
 
-OR, if you don't have and/or don't want to use root permissions then:
+**or**, if you _don't have and/or don't want_ to use **root permissions** then:
 
 ```
 cd gr-gsm
@@ -54,7 +54,7 @@ make install
 
 ```
 
-and, if you did follow the "`CMAKE_INSTALL_PREFIX`" way, then setup some environment VARs:
+and, if you did follow the "`CMAKE_INSTALL_PREFIX`" way, then **also setup some environment** VARs:
 
 ```
 export            PATH=/home/YOUR_HOME_DIR/gr-gsm/bin:$PATH
