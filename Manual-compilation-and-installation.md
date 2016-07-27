@@ -31,7 +31,7 @@ sudo apt-get install cmake libboost-all-dev libcppunit-dev swig \
                      doxygen liblog4cpp5-dev python-scipy
 ```
 
-To compile and install gr-gsm run:
+To compile and install gr-gsm **either** run:
 
 ```
 cd gr-gsm
@@ -42,7 +42,7 @@ make
 sudo make install
 ```
 
-**or**, if you _don't have and/or don't want_ to use **root permissions** then:
+**or**, if you _don't have and/or don't want_ to use **root permissions** then run:
 
 ```
 cd gr-gsm
