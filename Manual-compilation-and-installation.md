@@ -54,7 +54,7 @@ make install
 
 ```
 
-and setup some environment VARs:
+and, if you did follow the "`CMAKE_INSTALL_PREFIX`" way, then setup some environment VARs:
 
 ```
 export            PATH=/home/YOUR_HOME_DIR/gr-gsm/bin:$PATH
