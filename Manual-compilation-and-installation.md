@@ -42,7 +42,7 @@ make
 sudo make install
 ```
 
-**or**, if you _don't have and/or don't want_ to use **root permissions** then run:
+**or**, if you _don't have and/or **don't want**_ to use **root permissions** then run:
 
 ```
 cd gr-gsm
