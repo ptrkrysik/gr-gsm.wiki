@@ -57,7 +57,7 @@ local_blocks_path=/usr/local/share/gnuradio/grc/blocks
 ```
 -->
 
-
+<!--
 Installation from packages
 --------------------------
 Starting from Ubuntu 16.04 it is possible to install gr-gsm from PPA. It is still work in progress, but you can get already working version of gr-gsm this way:
@@ -65,3 +65,4 @@ Starting from Ubuntu 16.04 it is possible to install gr-gsm from PPA. It is stil
 sudo add-apt-repository -y ppa:ptrkrysik/gr-gsm
 sudo apt update && sudo apt install gr-gsm
 
+-->
