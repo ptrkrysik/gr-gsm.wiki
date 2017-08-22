@@ -26,11 +26,11 @@ Capturing GSM signal to a file
 -------------------------------
 This program provides capability to save captured data to file. It supports both raw data in cfile format and gr-gsm's burst format, which are pre-processed GSM-bursts instead of raw signal data:
 ```
-grgsm_capture
+grgsm_capture.py
 ```
 We will add more information about capturing using this program later, for more information about the available options you can start the program with the `-h` flag:
 ```
-grgsm_capture -h
+grgsm_capture.py -h
 ```
 
 Decoding of GSM data with grgsm_decode
