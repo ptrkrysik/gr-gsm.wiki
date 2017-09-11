@@ -26,11 +26,11 @@ Capturing GSM signal to a file
 -------------------------------
 This program provides capability to save captured data to file. It supports both raw data in cfile format and gr-gsm's burst format, which are pre-processed GSM-bursts instead of raw signal data:
 ```
-grgsm_capture.py
+grgsm_capture
 ```
 We will add more information about capturing using this program later, for more information about the available options you can start the program with the `-h` flag:
 ```
-grgsm_capture.py -h
+grgsm_capture -h
 ```
 
 Decoding of GSM data with grgsm_decode
@@ -72,5 +72,5 @@ Decoding hopping channels can be achieved by feeding one input stream per hoppin
 
 As an example, the following command will channelize my_wideband_capture.cfile, in this case a cfile captured at 925.2 MHz centered (ARFCN 975) and 20 Msps. As a result, 12 files will be generated for ARFCNs 975 - 1023 at 1 Msps each:
 ```
-grgsm_channelize.py -s 20e6 -c my_wideband_capture.cfile -f 925.2e6 990 991 992 993 994 995 1019 1020 1021 1022 1023
+grgsm_channelize -s 20e6 -c my_wideband_capture.cfile -f 925.2e6 990 991 992 993 994 995 1019 1020 1021 1022 1023
 ```
