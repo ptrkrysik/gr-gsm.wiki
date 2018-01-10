@@ -16,13 +16,10 @@ sudo pip install PyBOMBS
 
 Then configure installation prefix:
 ```sh
+pybombs auto-config
+pybombs recipes add-defaults
 sudo pybombs prefix init /usr/local -a default_prx -R gnuradio-default
 sudo pybombs config default_prefix default_prx
-```
-and download recipes:
-```sh
-sudo pybombs recipes add gr-recipes git+https://github.com/gnuradio/gr-recipes.git
-sudo pybombs recipes add gr-etcetera git+https://github.com/gnuradio/gr-etcetera.git
 ```
 
 <!-- On distributions that have *GNU Radio* version 3.7.3 and above in standard repository, *GNU Radio* can be installed from packages without compilation. To avoid this quite lengthy process you can give empty string (space+enter) when asked about 'forcebuild' option. If you miss it you can later change the option by editing the 'forcebuild = ...' line in pybombs/config.dat.
