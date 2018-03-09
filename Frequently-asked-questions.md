@@ -11,11 +11,9 @@ To save time, please try to provide full information that will help reproducing 
 
 ## Which OS are supported by gr-gsm
 
-The [installation using pybombs](Installation) is tested with 
-* Ubuntu 14.04
-* Ubuntu 15.10
+All releases of gr-gsm are [automatically](https://travis-ci.org/ptrkrysik/gr-gsm/builds) tested with following distributions:
+* Debian testing
+* Ubuntu 16.04
+* Kali rolling
 
 Mac OS X seems to be working now, however as we don't have the hardware, we are unable to test proper installation or function.
-
-Kali Linux has unresolved installation issues and is not supported currently.
-
