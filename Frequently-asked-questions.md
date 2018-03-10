@@ -11,9 +11,11 @@ To save time, please try to provide full information that will help reproducing 
 
 ## Which OS are supported by gr-gsm
 
-All releases of gr-gsm are [automatically](https://travis-ci.org/ptrkrysik/gr-gsm/builds) tested with following distributions:
+All releases of gr-gsm are [automatically](https://travis-ci.org/ptrkrysik/gr-gsm/builds) tested with following GNU/Linux distributions:
 * Debian testing
 * Ubuntu 16.04
 * Kali rolling
 
-Mac OS X seems to be working now, however as we don't have the hardware, we are unable to test proper installation or function.
+This is the list of distributions for which we can assure that *gr-gsm* can be compiled and it works on them (for the extent of automatic tests). It is course not a full list of supported OS'es:
+* since the beginning of *gr-gsm* there exist package for [Arch Linux](https://aur.archlinux.org/packages/gr-gsm-git/), that was created by [Yuval Adam](https://github.com/yuvadm),
+* Mac OS X seems to be working now, however as we don't have the hardware, we are unable to test proper installation or function.
