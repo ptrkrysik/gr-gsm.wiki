@@ -9,7 +9,7 @@ To save time, please try to provide full information that will help reproducing 
 - version of gnuradio (it can be obtained with: gnuradio-companion --version)
 - error messages (in case of pybombs installation they can be obtained after switching it to verbose mode with -v option).
 
-## Which OS are supported by gr-gsm
+## Which OSes are supported by gr-gsm
 
 All releases of gr-gsm are [automatically](https://travis-ci.org/ptrkrysik/gr-gsm/builds) tested with following GNU/Linux distributions:
 * Debian testing
