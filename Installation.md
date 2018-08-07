@@ -1,3 +1,5 @@
+The following instructions are **DEPRECATED!** Use https://osmocom.org/projects/gr-gsm/wiki/Installation instead.
+
 Compilation and installation with use of Pybombs
 ------------------------------------------------
 
