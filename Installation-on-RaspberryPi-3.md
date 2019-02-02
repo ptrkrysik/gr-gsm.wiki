@@ -137,7 +137,7 @@ So our average absolute error is 36 PPM (35.897 PPM).
 ## Install GNU Radio
 Now we need to install GNU Radio, which is quite simple:
 ```sh
-sudo apt-get install gnuradio gnuradio-dev
+sudo apt-get install gnuradio gnuradio-dev gnu
 ```
  
 ## Install libosmocore
@@ -145,7 +145,7 @@ We need to compile libosmocore...
 ```sh
 sudo apt-get install cmake
 sudo apt-get install build-essential libtool shtool autoconf automake git-core pkg-config make gcc
-sudo apt-get install libpcsclite-dev libtalloc-dev
+sudo apt-get install libpcsclite-dev libtalloc-dev gnutls-dev
 git clone git://git.osmocom.org/libosmocore.git
 cd libosmocore/
 autoreconf -i
@@ -158,6 +158,7 @@ cd
 
 ## ...and install some other things
 ```sh
+sudo apt-get install swig
 sudo apt-get install gr-osmosdr rtl-sdr
 sudo apt-get install libboost-dev
 sudo apt-get install osmo-sdr libosmosdr-dev
