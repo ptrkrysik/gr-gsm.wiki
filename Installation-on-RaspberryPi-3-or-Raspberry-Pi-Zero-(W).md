@@ -1,7 +1,7 @@
 # Prerequisites
 
 ## What will we need
-We would need Raspberry Pi 3, which has 64-bit ARMv7 processor. Please note that gr-gsm cannot be installed on Raspberry Pi 1 (we tested Model B), since it has ARMv6 processor. Some GNU Radio components are not supported on ARMv6 architecture.
+We would need Raspberry Pi 3 or Raspberry Pi Zero W 1.1, which has 64-bit ARMv7 processor. Please note that gr-gsm cannot be installed on Raspberry Pi 1 (we tested Model B), since it has ARMv6 processor. Some GNU Radio components are not supported on ARMv6 architecture.
 
 On RPi we will install Debian based Linux operating system [Raspbian Jessie](https://www.raspberrypi.org/downloads/raspbian/) (we used version from 2016-03-18).
 
@@ -158,7 +158,7 @@ cd
 
 ## ...and install some other things
 ```sh
-sudo apt-get install swig
+sudo apt-get install swig python-docutils
 sudo apt-get install gr-osmosdr rtl-sdr
 sudo apt-get install libboost-dev
 sudo apt-get install osmo-sdr libosmosdr-dev
