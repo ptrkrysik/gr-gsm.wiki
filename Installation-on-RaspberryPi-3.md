@@ -145,7 +145,7 @@ We need to compile libosmocore...
 ```sh
 sudo apt-get install cmake
 sudo apt-get install build-essential libtool shtool autoconf automake git-core pkg-config make gcc
-sudo apt-get install libpcsclite-dev libtalloc-dev gnutls-dev
+sudo apt-get install libpcsclite-dev libtalloc-dev gnutls-dev libsctp-dev
 git clone git://git.osmocom.org/libosmocore.git
 cd libosmocore/
 autoreconf -i
