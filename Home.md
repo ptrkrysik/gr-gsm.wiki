@@ -4,4 +4,3 @@ The *gr-gsm* project is based on the *gsm-receiver* written by Piotr Krysik (als
 
 Please see the topics in the sidebar for more information.
 
-hi
