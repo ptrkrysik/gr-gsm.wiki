@@ -2,7 +2,7 @@ Usage
 =====
 There are following applications based on *gr-gsm*:
 * `grgsm_decode`     (old name: `airprobe_decode.py`) - program for decoding C0 channel which is most close in terms of functionality to the old gsm-receiver from Airprobe project with ability to decode signalling channels and traffic channels with speech (analysis of the data can be performed in Wireshark, decoded sound is stored to an audio file),
-* `grgsm_livemon`    (old name: `airprobe_rtlsdr.py`) - interactive monitor of a single C0 channel with analysis performed by Wireshark,
+* `grgsm_livemon`    (old name: `airprobe_rtlsdr.py`) - interactive monitor of a single C0 channel with analysis performed by Wireshark; `grgsm_livemon_headless` is the same without the window,
 * `grgsm_scanner`    (old name: `airprobe_rtlsdr_scanner.py`) - an application that scans GSM bands and prints information about base transceiver stations transmitting in the area,
 
 There are following helper programs for grgsm_decode application:
@@ -22,13 +22,21 @@ If it doesn't happen, set *ppm* slider into different positions. The slider is r
 grgsm_livemon -p <correction>
 ```
 
+Scanning for base stations
+--------------------------
+`grgsm_scanner` scans a band and prints the base stations it has found with their ARFCN, frequency, cell identity (CID), location area (LAC), MCC, MNC and the signal power:
+```
+grgsm_scanner -b GSM900 -p <correction>
+```
+The bands are GSM900, DCS1800, GSM850, PCS1900, GSM450, GSM480 and GSM-R. Other useful options: `-g` (gain; for devices that have them `--if-gain` and `--bb-gain` set the other gains), `--args` (select the device), `-l` (list the devices), `-s` (sample rate), `--speed` (0-5, a slower scan is more reliable), `-v` (also print the neighbour cells), `-d` (print debug messages). A scan prints nothing if no base station was found: check the antenna, the gain and the ppm correction first.
+
 Capturing GSM signal to a file
 -------------------------------
-This program provides capability to save captured data to file. It supports both raw data in cfile format and gr-gsm's burst format, which are pre-processed GSM-bursts instead of raw signal data:
+`grgsm_capture` records the samples of one GSM channel to a file in the cfile format (complex floating point samples). Select the channel with the ARFCN (`-a`) or the frequency (`-f`), set the gain (`-g`), the frequency correction of the dongle in ppm (`-p`, see [RTL-SDR setup and calibration](RTL-SDR-setup-and-calibration)) and the length of the recording in seconds (`-T`):
 ```
-grgsm_capture
+grgsm_capture --arfcn 975 -g 40 -p 36 -T 30 capture.cfile
 ```
-We will add more information about capturing using this program later, for more information about the available options you can start the program with the `-h` flag:
+The default sample rate is 1 Msps (`-s`), the same as the default of `grgsm_decode`. `--args` selects the device and `-l` lists the available devices. For all options run:
 ```
 grgsm_capture -h
 ```
@@ -39,7 +47,7 @@ Decoding of GSM data with grgsm_decode
 ```
 grgsm_decode
 ```
-The program supports both cfile and burst captures, and decoding of BCCH, SDCCH, TCH/F. Supported A5 ciphers for decryption are A5/1, A5/2 and A5/3. `grgsm_decode` is able to decode full-rate voice codecs GSM-FR, GSM-EFR, AMR 12.2, AMR 10.2, AMR 7.95, AMR 7.4, AMR 6.7, AMR 5.9, AMR 5.15, AMR 4.75.
+The program supports both cfile (`-c`) and burst (`-b`) captures. The channel is selected with `-m` (BCCH - a non-combined C0, BCCH_SDCCH4 - a combined C0, SDCCH8, TCHF - traffic channel full rate, TCHH - traffic channel half rate) and the timeslot with `-t`. Supported A5 ciphers for decryption are A5/1, A5/2 and A5/3 (`-e`, `-k`). `grgsm_decode` is able to decode full-rate voice codecs GSM-FR, GSM-EFR, AMR 12.2, AMR 10.2, AMR 7.95, AMR 7.4, AMR 6.7, AMR 5.9, AMR 5.15, AMR 4.75.
 
 For more information about the available options you can start the program with the `-h` flag:
 ```
@@ -70,7 +78,12 @@ Decoding hopping channels
 ---------------------
 Decoding hopping channels can be achieved by feeding one input stream per hopping channel into the GSM Receiver block and connecting the *CX* port to a CX Channel Hopper block. At the current stage of development however, it is computationally expensive to split a wideband capture into multiple streams in real time. Therefore, the *grgsm_channelize* app should be used to perform this task as a preprocessing step.
 
-As an example, the following command will channelize my_wideband_capture.cfile, in this case a cfile captured at 925.2 MHz centered (ARFCN 975) and 20 Msps. As a result, 12 files will be generated for ARFCNs 975 - 1023 at 1 Msps each:
+As an example, the following command will channelize my_wideband_capture.cfile, in this case a cfile captured at 925.2 MHz centered (ARFCN 975) and 20 Msps. One file is written for each ARFCN given at the end of the command, with a sample rate of 1 Msps (`-o` changes it); `-d` selects the destination directory:
 ```
-grgsm_channelize -s 20e6 -c my_wideband_capture.cfile -f 925.2e6 990 991 992 993 994 995 1019 1020 1021 1022 1023
+grgsm_channelize -s 20e6 -f 925.2e6 -i my_wideband_capture.cfile 975 976 977
 ```
+
+
+Examples
+--------
+Example flowgraphs (decoding of a recording, voice decoding, a wideband receiver, hopping channels, uplink decoding) are in the `examples` directory of the source tree, and they are installed to `share/gnuradio/examples/gsm`. See `examples/README.md` for what each of them needs.

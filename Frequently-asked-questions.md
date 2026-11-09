@@ -1,22 +1,29 @@
 ## I have installation problems
 
-Please contact us in the mailing lists, which is available via gr-gsm@googlegroups.com or https://groups.google.com/forum/#!forum/gr-gsm.
-You can subscribe with any e-mail address by following this link: https://groups.google.com/forum/#!forum/gr-gsm/join
+Start with the page [Installation](Installation), in particular with its sections "An older installation" and "Common problems". Most failures are caused by an unsupported GNU Radio version (it has to be 3.10) or by files that an older installation left behind.
 
-To save time, please try to provide full information that will help reproducing it. Minimum information should contain:
-- operating system with version,
-- kind of installation (how gr-gsm and its dependencies were installed: with pybombs, from distribution's repository, compiled manually)
-- version of gnuradio (it can be obtained with: gnuradio-companion --version)
-- error messages (in case of pybombs installation they can be obtained after switching it to verbose mode with -v option).
+If it does not help, open an issue on [GitHub](https://github.com/ptrkrysik/gr-gsm/issues) or ask on the mailing list (see below). To save time, please provide the full information that helps to reproduce the problem. At least:
+- the operating system with its version,
+- how gr-gsm and its dependencies were installed (from the distribution's repository, built from source),
+- the version of GNU Radio (`gnuradio-config-info --version`),
+- the **complete** output of the failing command.
 
-<!-- ## Which OSes are supported by gr-gsm
+## Which systems are supported?
 
-All releases of gr-gsm are [automatically](https://travis-ci.org/ptrkrysik/gr-gsm/builds) tested with following GNU/Linux distributions:
-* Debian testing
-* Ubuntu 16.04
-* Kali rolling
+See the table on the page [Installation](Installation). In short: Ubuntu 22.04, 24.04 and 26.04 and Debian 12 and 13, with the GNU Radio 3.10 of the distribution. GNU Radio 3.9 and older and 3.11 are not supported.
 
-This is the list of distributions for which we can assure that *gr-gsm* can be compiled and it works on them (for the extent of automatic tests). It is course not a full list of supported OS'es:
-* since the beginning of *gr-gsm* there exist package for [Arch Linux](https://aur.archlinux.org/packages/gr-gsm-git/), that was created by [Yuval Adam](https://github.com/yuvadm),
-* Mac OS X seems to be working now, however as we don't have the hardware, we are unable to test proper installation or function.
--->
+## The scanner or the live monitor shows nothing
+
+1. Check that the dongle works (`rtl_test`) and that no other program uses it, see [RTL-SDR setup and calibration](RTL-SDR-setup-and-calibration).
+2. Measure the frequency error of the dongle with `kal` and pass it with `-p`. A receiver with an error of tens of ppm that is not corrected does not synchronise.
+3. Check the antenna and the gain (`-g`). GSM900 base stations are weak indoors.
+4. Make sure that your dongle can tune the band. The R820T tuner cannot receive 1800 MHz (DCS).
+5. A line of `O` characters on the console means overruns: the computer cannot process the data fast enough.
+
+## How do I get decoded messages into Wireshark?
+
+The programs send them as GSMTAP over UDP to port 4729 on the local machine. Start `sudo wireshark -k -f udp -Y gsmtap -i lo` and then a program, see [Usage](Usage).
+
+## Where do I ask questions?
+
+Bugs and feature requests go to the [GitHub issues](https://github.com/ptrkrysik/gr-gsm/issues). General questions about the usage can also be asked on the mailing list gr-gsm@googlegroups.com (https://groups.google.com/g/gr-gsm). The list is moderated because of spam: new members have to be approved and the first messages of a new member are reviewed, so an answer may take some time.

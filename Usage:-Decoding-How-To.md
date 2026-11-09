@@ -1,8 +1,8 @@
-This How To aims to provide users an overview of how to decode captured files using gr-gsm's `grgsm_decode`. We will use the same capture file that is used in the widely known [Airprobe How-To](https://srlabs.de/airprobe-how-to/). The [file](https://github.com/ptrkrysik/test_data/blob/master/vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile) is available in the gr-gsm's [test_data](https://github.com/ptrkrysik/test_data) subrepository. You can also download it by running following commands in the gr-gsm's source directory:
+This How To aims to provide users an overview of how to decode captured files using gr-gsm's `grgsm_decode`. We will use the same capture file that is used in the widely known [Airprobe How-To](https://web.archive.org/web/20160402073343/https://srlabs.de/airprobe-how-to/). The [file](https://github.com/ptrkrysik/test_data/blob/master/vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile) is available in the gr-gsm's [test_data](https://github.com/ptrkrysik/test_data) subrepository. You can also download it from the command line:
 ```sh
-git submodule init
-git submodule update
+wget https://github.com/ptrkrysik/test_data/raw/master/vf_call6_a725_d174_g5_Kc1EF00BAB3BAC7002.cfile
 ```
+(the file is about 73 MB; the first 6 MB are enough for the BCCH example below).
 
 Decoding BCCH
 ---------------
