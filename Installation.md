@@ -1,7 +1,7 @@
 Installation and building
 =========================
 
-This page describes how to build and install the current version of *gr-gsm* (0.43.0 and later), which is ported to **GNU Radio 3.10**. Older instructions, in particular the ones that used PyBOMBS or SWIG, do not apply to it.
+This page describes how to build and install the current version of *gr-gsm* (1.0.0 and later), which is ported to **GNU Radio 3.10**. Older instructions, in particular the ones that used PyBOMBS or SWIG, do not apply to it.
 
 Supported systems
 -----------------
@@ -22,7 +22,7 @@ Install the dependencies:
 ```sh
 sudo apt-get install --no-install-recommends \
     git build-essential cmake pkg-config \
-    gnuradio gnuradio-dev gr-osmosdr libosmocore-dev libsndfile1-dev \
+    gnuradio gnuradio-dev gr-osmosdr libosmocore-dev \
     pybind11-dev python3-dev python3-pybind11 python3-packaging
 ```
 
@@ -57,7 +57,6 @@ Install the equivalents of the following, with the header files:
 * gr-osmosdr, which supplies the device drivers (RTL-SDR, HackRF, USRP, bladeRF and others),
 * libosmocore, with `libosmocodec`, `libosmocoding` and `libosmogsm`,
 * pybind11 and the development files of Python 3 (with the `packaging` module),
-* libsndfile (the GNU Radio 3.10.1 CMake files fail without it),
 * CMake 3.16 or newer and a C++ compiler.
 
 The build commands are the same as above.
